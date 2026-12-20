@@ -261,6 +261,24 @@ section{position:relative}
 @media (max-width:560px){.card h3{font-size:.96rem}.heart{width:36px;height:36px;right:7px}.card .ph .src{display:none}}
 .note{margin-top:30px;color:var(--mute);font-size:.86rem;max-width:74ch}
 
+/* ---------- showroom reels ---------- */
+.reels{background:var(--blush);overflow:hidden}
+.reels .head{display:grid;gap:16px;align-items:end;margin-bottom:44px}
+@media (min-width:900px){.reels .head{grid-template-columns:1.15fr .85fr;gap:48px}}
+.reel-grid{display:grid;grid-template-columns:1fr;gap:28px;max-width:860px;margin:0 auto}
+@media (min-width:640px){.reel-grid{grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,44px)}}
+.rcard{position:relative;display:grid;gap:14px}
+.rframe{position:relative;aspect-ratio:9/16;border-radius:220px 220px 14px 14px;overflow:hidden;background:var(--wine);box-shadow:0 36px 70px -36px rgba(42,10,20,.65);contain:layout paint style;cursor:pointer}
+.rframe video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.rframe .rbadge{position:absolute;left:14px;bottom:14px;z-index:2;padding:6px 11px;border-radius:30px;background:rgba(29,11,16,.78);color:#fff;pointer-events:none}
+.rframe .rplay{position:absolute;right:14px;bottom:14px;z-index:2;width:44px;height:44px;border-radius:50%;background:#fffaf3;color:var(--bord);display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);transition:transform .35s var(--ease)}
+.rframe:hover .rplay{transform:scale(1.08)}
+.rframe .rplay svg{width:18px;height:18px;fill:currentColor}
+.rcard .rcap{text-align:center;padding:0 8px}
+.rcard .rcap b{display:block;font-family:var(--f-d);font-weight:500;font-size:1.3rem;line-height:1.2}
+.rcard .rcap span{display:block;color:#5d4148;font-size:.92rem;margin-top:4px}
+.reels .rctas{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:40px}
+
 /* ---------- quick view ---------- */
 #qv{position:fixed;inset:0;z-index:180;display:grid;place-items:end center;visibility:hidden}
 #qv.open{visibility:visible}
@@ -529,6 +547,41 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="count"><span class="mono" id="cnt">22 outfits</span><button class="mono" id="reset" style="text-decoration:underline">Clear filters</button></div>
     <div class="grid" id="grid"></div>
     <p class="note">Photos, names and listed prices come from Lehengo Ki Duniya’s Vyaparify storefront and @bridalduniya YouTube Shorts. Ceremony tags and codes (LKD-01…) are organized for this preview. Availability, custom colour work, stitching and wholesale rates are confirmed directly on WhatsApp.</p>
+  </div>
+</section>
+
+<!-- ================= REELS ================= -->
+<section class="sec reels" id="reels">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow mono">Showroom moments · Real bridal trial</div>
+        <h2 class="h2 split">See the drape, <em>in real motion.</em></h2>
+      </div>
+      <p class="sub" style="margin-top:0">Unfiltered trial clips straight from our Nai Sarak, Chandni Chowk showroom — the exact handwork shine and double-dupatta drape you’ll see live on WhatsApp video call.</p>
+    </div>
+    <div class="reel-grid">
+      <figure class="rcard">
+        <div class="rframe" data-cur="Pause" role="button" tabindex="0" aria-label="Toggle bridal dupatta drape video">
+          <video class="rv" data-src="assets/lkd-reel-draped.mp4" poster="assets/lkd-reel-draped.webp" muted loop playsinline preload="none" width="480" height="854"></video>
+          <span class="rbadge mono">Trial 01 · With drape</span>
+          <span class="rplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></span>
+        </div>
+        <figcaption class="rcap"><b>Full bridal dupatta drape</b><span>Red palace-motif zardozi styled live in store</span></figcaption>
+      </figure>
+      <figure class="rcard">
+        <div class="rframe" data-cur="Pause" role="button" tabindex="0" aria-label="Toggle bridal lehenga flare video">
+          <video class="rv" data-src="assets/lkd-reel-trial.mp4" poster="assets/lkd-reel-trial.webp" muted loop playsinline preload="none" width="480" height="854"></video>
+          <span class="rbadge mono">Trial 02 · The flare</span>
+          <span class="rplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></span>
+        </div>
+        <figcaption class="rcap"><b>Before the dupatta</b><span>Kalidar fall, pastel border and close-up zari work</span></figcaption>
+      </figure>
+    </div>
+    <div class="rctas">
+      <a class="btn wa" href="https://wa.me/919467073194?text=Namaste%20Lehengo%20Ki%20Duniya!%20I%20would%20like%20to%20book%20a%20live%20video%20call." target="_blank" rel="noopener" data-mag><span class="in">Book a live video call</span></a>
+      <a class="btn ghost" href="https://www.youtube.com/@bridalduniya/shorts" target="_blank" rel="noopener" data-mag><span class="in">Watch 1,200+ Shorts ↗</span></a>
+    </div>
   </div>
 </section>
 
@@ -1004,6 +1057,7 @@ if(HAS&&!RM){
   gsap.to('#marq',{xPercent:-28,ease:'none',scrollTrigger:{trigger:'.marq',start:'top bottom',end:'bottom top',scrub:.2}});
   gsap.from('#switch,.filters .frow',{y:20,opacity:0,duration:.6,stagger:.06,ease:'power3.out',scrollTrigger:{trigger:'#switch',start:'top 90%',once:true}});
   ScrollTrigger.batch('#grid .card',{start:'top 94%',once:true,onEnter:b=>gsap.from(b,{y:32,opacity:0,duration:.6,stagger:.04,ease:'power3.out',clearProps:'transform,opacity'})});
+  gsap.from('.rcard',{y:34,opacity:0,duration:.7,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.reel-grid',start:'top 88%',once:true}});
   gsap.from('.way',{y:22,opacity:0,duration:.6,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:'.ways',start:'top 90%',once:true}});
   gsap.from('.vcard,.pnote',{y:28,opacity:0,duration:.65,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:'.vcard',start:'top 88%',once:true}});
   $$('.stats b[data-n]').forEach(b=>{const n=+b.dataset.n;const o={v:0};gsap.to(o,{v:n,duration:1.3,ease:'power2.out',scrollTrigger:{trigger:b,start:'top 92%',once:true},onUpdate:()=>b.textContent=Math.round(o.v).toLocaleString('en-IN')+'+'});});
@@ -1011,6 +1065,37 @@ if(HAS&&!RM){
   $('#clean').style.cssText='opacity:1;transform:none';$$('.pains li').forEach(l=>l.classList.add('on'));$('.stamp').style.cssText='opacity:1;transform:rotate(6deg)';
   $$('.stats b[data-n]').forEach(b=>b.textContent=(+b.dataset.n).toLocaleString('en-IN')+'+');
   $('#railWrap').style.overflowX='auto';
+}
+
+/* ============ showroom reels: lazy load + auto play/pause ============ */
+const PAUSE_ICO='<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+const PLAY_ICO='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8V4z"/></svg>';
+function syncReelBtn(frame,playing){const btn=$('.rplay',frame);if(btn)btn.innerHTML=playing?PAUSE_ICO:PLAY_ICO;frame.dataset.cur=playing?'Pause':'Play';}
+$$('.rframe').forEach(frame=>{
+  const v=$('video',frame);
+  const toggle=()=>{
+    if(!v.src&&v.dataset.src){v.src=v.dataset.src;}
+    if(v.paused){v.dataset.userPaused='';v.play().then(()=>syncReelBtn(frame,true)).catch(()=>{});}
+    else{v.dataset.userPaused='1';v.pause();syncReelBtn(frame,false);}
+  };
+  frame.onclick=toggle;
+  frame.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}};
+});
+if('IntersectionObserver' in window&&!RM){
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      const frame=en.target,v=$('video',frame);
+      if(en.isIntersecting){
+        if(!v.src&&v.dataset.src){v.src=v.dataset.src;}
+        if(!v.dataset.userPaused){v.play().then(()=>syncReelBtn(frame,true)).catch(()=>syncReelBtn(frame,false));}
+      }else{
+        if(!v.paused){v.pause();syncReelBtn(frame,false);}
+      }
+    });
+  },{rootMargin:'220px 0px',threshold:0.15});
+  $$('.rframe').forEach(f=>io.observe(f));
+}else{
+  $$('.rframe').forEach(f=>syncReelBtn(f,false));
 }
 
 renderGrid();renderLines();syncHearts();
